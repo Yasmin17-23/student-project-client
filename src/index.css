@@ -1,5 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Epunda+Slab:ital,wght@400,500,600,700,800,900&family=Open+Sans&display=swap');
 @import "tailwindcss";
 @plugin "daisyui" {
   themes: abyss --default;
+}
+@theme{
+  --font-epunda: "Epunda Slab", serif;
+  --font-open: "Open Sans", sans-serif;
 }

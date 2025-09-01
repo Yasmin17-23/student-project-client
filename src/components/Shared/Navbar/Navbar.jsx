@@ -5,7 +5,7 @@ import { RiMenu2Line } from "react-icons/ri";
 import logo from "../../../assets/images/logo.png"
 
 const Navbar = () => {
-  const { user } = useAuth();
+  const { user, logOut } = useAuth();
 
   const navItems = (
     <>
@@ -74,7 +74,7 @@ const Navbar = () => {
 
   return (
     <div className="">
-      <div className="navbar bg-base-200 shadow-sm px-6">
+      <div className="navbar bg-base-200 shadow-sm px-4 md:px-6">
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -88,7 +88,7 @@ const Navbar = () => {
             </ul>
           </div>
           <div className="flex items-center">  
-              <img src={logo} alt="" className=" w-8 md:w-12 h-10 md:h-14"/>   
+            <img src={logo} alt="" className=" w-8 md:w-12 h-10 md:h-14"/>   
             <h2 className="md:text-2xl font-bold text-orange-300">
               Stu<span className="text-orange-700">Nest</span>
             </h2>
@@ -102,7 +102,7 @@ const Navbar = () => {
             <div className="space-x-3">
               <Link
                 to="/login"
-                className="font-semibold text-sm md:text-md duration-300 px-3 py-1  
+                className="font-semibold text-sm md:text-md duration-300 px-1.5  md:px-3 py-0.5 md:py-1  
           bg-orange-500 text-white uppercase rounded-sm hover:bg-orange-700 shadow-md 
           shadow-yellow-600"
               >
@@ -110,7 +110,7 @@ const Navbar = () => {
               </Link>
               <Link
                 to="/signup"
-                className="font-semibold text-sm md:text-md duration-300 px-3 py-1  
+                className="font-semibold text-sm md:text-md duration-300 px-1.5 md:px-3 py-0.5 md:py-1  
           bg-orange-500 text-white uppercase rounded-sm hover:bg-orange-700 shadow-md 
           shadow-yellow-600"
               >
@@ -118,15 +118,20 @@ const Navbar = () => {
               </Link>
             </div>
           ) : (
-            <div>
-              <div>
-                <img src={user && user?.photoURL ? user.photoURL : profileImg} alt="" className="w-8 h-8 rounded-full"/>
+            <div className="flex justify-center items-center space-x-2">
+              <div className="border-2 border-amber-800 rounded-full p-1">
+                <img src={user && user?.photoURL ? user.photoURL : profileImg} alt="profile" 
+                referrerPolicy="no-referrer"
+                width="30"
+                height="30"
+                className=" rounded-full"/>
+                
               </div>
               <div>
-              <button
+              <button onClick={logOut}
                 className="font-semibold text-sm md:text-md duration-300 px-3 py-1  
           bg-orange-500 text-white uppercase rounded-sm hover:bg-orange-700 shadow-md 
-          shadow-yellow-600"
+          shadow-yellow-600 cursor-pointer"
               >
                 Log Out
               </button>

@@ -8,7 +8,7 @@ const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
 const AuthProvider = ({ children }) => {
-   const [user, setuser] = useState(null);
+   const [user, setUser] = useState(null);
    const [loading, setLoading] = useState(false);
 
    const createUser = (email, password) => {
@@ -21,12 +21,13 @@ const AuthProvider = ({ children }) => {
       return signInWithEmailAndPassword(auth, email, password);
    }
    
-   const signInGoogle = () => {
+   const signInWithGoogle = () => {
      setLoading(true);
      return signInWithPopup(auth, googleProvider);
    }
 
    const logOut = () => {
+     setUser(null)
      setLoading(true);
      return signOut(auth);
    }
@@ -42,7 +43,7 @@ const AuthProvider = ({ children }) => {
      const unsubscribe = onAuthStateChanged(auth, currentUser => {
         console.log('Current user on state change', currentUser);
         if(currentUser){
-          setuser(currentUser)
+          setUser(currentUser)
         }
          setLoading(false)
      })
@@ -56,9 +57,10 @@ const AuthProvider = ({ children }) => {
     const authInfo = {
       user,
       loading,
+      setLoading,
       createUser,
       signInUser,
-      signInGoogle,
+      signInWithGoogle,
       updateUserProfile,
       logOut
     }

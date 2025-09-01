@@ -5,7 +5,7 @@ import Footer from "../components/Shared/Footer/Footer"
 
 const Main = () => {
   return (
-    <div className="">
+    <div className="font-open">
         <Navbar/>
         <div className="max-w-7xl  mx-auto my-5 pt-10 min-h-screen">
             <Outlet/>
